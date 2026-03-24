@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - ART LAMP</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; }
+        .main-content { display: flex; flex-wrap: wrap; padding: 20px; gap: 20px; }
+        #productos { flex: 3; }
+        
+        .carrito { 
+            flex: 1; 
+            min-width: 300px; 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        .carrito h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        #lista-carrito { list-style: none; padding: 0; }
+        #lista-carrito li { 
+            background: #fdfdfd; 
+            margin-bottom: 5px; 
+            padding: 10px; 
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        .total-container { font-size: 1.2rem; margin: 15px 0; font-weight: bold; }
+        .btn-vaciar { width: 100%; background: #ff4757; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🛒 ART LAMP</div>
+        <nav>
+           <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <section id="productos" class="container">
+            <h2 class="section-title">Nuestros Artículos</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://thumbs.dreamstime.com/b/l%C3%A1mparas-de-mimbre-artesanales-tejidas-mano-ideales-para-la-decoraci%C3%B3n-interior-en-restaurantes-y-hoteles-foto-fue-tomada-252546920.jpg" alt="Producto">
+                    <h3>DE PAJA</h3>
+                    <p class="price">$5.00</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Paja', 5.00)">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://media.istockphoto.com/id/1483575747/es/foto/l%C3%A1mparas-artesanales-colgantes-en-el-mercado-asi%C3%A1tico-tradicional.jpg?s=1024x1024&w=is&k=20&c=UY9ohkfhVHZ0E_qAWIYrpKXSEVaz2q5DEwRKeJWVOOQ=" alt="Producto">
+                    <h3>DE VIDRIO</h3>
+                    <p class="price">$13.50</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Vidrio', 13.50)">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/236x/23/86/2c/23862cba8ad93501566173ff9d9458fe.jpg" alt="Producto">
+                    <h3>DE MADERA</h3>
+                    <p class="price">$10.00</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Madera', 10.00)">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb_Pv4hsS_6aVJIYKRmQacKgib4YQgy-C-Zg&s" alt="Producto">
+                    <h3>DE PLASTICO</h3>
+                    <p class="price">$9.50</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Plástico', 9.50)">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/736x/d9/01/e2/d901e263fbd9eea30040f0b67c16adf1.jpg" alt="Producto">
+                    <h3>DE PAPEL</h3>
+                    <p class="price">$5.50</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Papel', 5.50)">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://i.pinimg.com/564x/e7/13/46/e71346b7fe7fa4542a1a6104a31c68f3.jpg" alt="Producto">
+                    <h3>DE TELA</h3>
+                    <p class="price">$4.00</p>
+                    <button class="btn-buy" onclick="agregarCarrito('Lámpara de Tela', 4.00)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="carrito">
+            <h2>Tu Carrito 🛒</h2>
+            <ul id="lista-carrito">
+                </ul>
+            <div class="total-container">
+                Total: $<span id="total">0.00</span>
+            </div>
+            <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+        </aside>
+    </div>
+
+    <footer>
+    <main class="container">
+        <h1>Contáctanos</h1>
+           <P> 0969796997</P>
+        <p>Encuéntranos en nuestras redes:</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/groups/feed/?locale=es_LA" class="fb">Facebook</a>
+            <a href="https://www.instagram.com/" class="ig">Instagram</a>
+            <a href="https://x.com/?lang=es" class="x">Twiter</a>
+        </div>
+            
+    </main>
+    </footer>
+    <script>
+        let carrito = [];
+
+        function agregarCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            renderizarCarrito();
+        }
+
+        function renderizarCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            const totalSpan = document.getElementById('total');
+            lista.innerHTML = '';
+            let suma = 0;
+
+            carrito.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.nombre}</span> <span>$${item.precio.toFixed(2)}</span>`;
+                lista.appendChild(li);
+                suma += item.precio;
+            });
+
+            totalSpan.textContent = suma.toFixed(2);
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            renderizarCarrito();
+        }
+    </script>
+</body>
+</html>
